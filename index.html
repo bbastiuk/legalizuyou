@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>LegalizuYou — карта побиту, CUKR, карта резидента у Познані</title>
+<meta name="description" content="Легалізація українців у Польщі. Карта побиту, CUKR, карта резидента у Познані — ведемо справу від А до Я. Безкоштовна перша консультація.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231E2F97'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='900' fill='white' text-anchor='middle'%3EL%3C/text%3E%3Ccircle cx='48' cy='46' r='6' fill='%23F26522'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1E2F97;
+  --blue-dark:#16246F;
+  --navy:#0F1A52;
+  --orange:#F26522;
+  --orange-dark:#D9540F;
+  --bg:#FFFFFF;
+  --bg-gray:#F7F7F9;
+  --text:#1C2130;
+  --muted:#5B6272;
+  --line:#E6E8EF;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(20,30,90,.10);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;overflow-x:clip}
+/* Блокування прокрутки на html (не на body!) — інакше sticky-хедер відклеюється */
+html.scroll-lock{overflow:hidden}
+body{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+h1,h2,h3{font-family:'Montserrat',sans-serif;line-height:1.15;text-wrap:balance}
+.container{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:clamp(56px,8vw,96px) 0}
+
+.script{font-family:'Caveat',cursive;color:var(--orange)}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:'Inter',sans-serif;font-weight:700;font-size:16px;
+  min-height:48px;padding:12px 28px;border-radius:999px;border:2px solid transparent;
+  cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s ease,color .15s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn-orange{
+  background:var(--orange);color:#fff;
+  box-shadow:0 8px 24px rgba(242,101,34,.35);
+}
+.btn-orange:hover{background:var(--orange-dark);transform:translateY(-2px)}
+.btn-ghost-white{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-ghost-white:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn-ghost-blue{background:transparent;color:var(--blue);border-color:var(--blue)}
+.btn-ghost-blue:hover{background:var(--blue);color:#fff}
+.btn-sm{min-height:44px;padding:8px 20px;font-size:15px}
+
+/* ---------- Logo (фірмовий PNG на синій плитці) ---------- */
+.logo{display:inline-block;line-height:1}
+.logo-tile{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--blue);border-radius:12px;padding:5px 13px;
+}
+.logo-tile img{height:52px;width:auto;display:block}
+.logo-big img{height:130px;width:auto;display:block}
+
+/* ---------- Header ---------- */
+.header{
+  position:sticky;top:0;z-index:50;background:#fff;
+  border-bottom:1px solid transparent;transition:box-shadow .2s,border-color .2s;
+}
+.header.scrolled{box-shadow:0 4px 20px rgba(20,30,90,.08);border-color:var(--line)}
+.header-inner{display:flex;align-items:center;gap:24px;height:72px}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{font-weight:600;font-size:15px;color:var(--text);transition:color .15s}
+.nav a:hover{color:var(--orange)}
+.header-phone{font-weight:700;font-size:15px;color:var(--blue);white-space:nowrap}
+.header-phone:hover{color:var(--orange)}
+.burger{
+  display:none;margin-left:auto;background:none;border:0;cursor:pointer;
+  width:44px;height:44px;border-radius:10px;
+}
+.burger span{display:block;width:22px;height:2.5px;background:var(--blue);margin:5px auto;border-radius:2px;transition:.25s}
+.header.nav-open .burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.header.nav-open .burger span:nth-child(2){opacity:0}
+.header.nav-open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.mobile-menu{display:none}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:linear-gradient(160deg,var(--blue) 0%,var(--blue-dark) 100%);
+  color:#fff;position:relative;overflow:hidden;
+  padding:clamp(64px,9vw,110px) 0;
+}
+.hero::before,.hero::after{
+  content:"";position:absolute;border-radius:50%;
+  border:60px solid rgba(255,255,255,.05);pointer-events:none;
+}
+.hero::before{width:480px;height:480px;top:-180px;right:-120px}
+.hero::after{width:360px;height:360px;bottom:-160px;left:-140px;border-color:rgba(242,101,34,.12)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative;z-index:1}
+.hero h1{
+  font-size:clamp(30px,4.6vw,52px);font-weight:900;text-transform:uppercase;
+  letter-spacing:.5px;margin-bottom:18px;
+}
+.hero h1 .script{font-size:1.15em;text-transform:none;letter-spacing:0}
+.hero-sub{font-size:clamp(16px,1.8vw,19px);color:rgba(255,255,255,.85);max-width:520px;margin-bottom:32px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.hero-bullets{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:rgba(255,255,255,.75)}
+.hero-bullets li{display:flex;align-items:center;gap:8px}
+.hero-bullets li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange);flex-shrink:0}
+
+/* Hero visual — card mockup */
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:340px}
+.mock-card{
+  width:min(340px,80%);aspect-ratio:1.586;border-radius:16px;padding:20px;
+  background:#fff;color:var(--text);
+  box-shadow:0 24px 60px rgba(0,0,0,.35);
+  transform:rotate(-5deg);position:relative;z-index:2;
+  animation:floaty 5s ease-in-out infinite;
+}
+.mock-card-back{
+  position:absolute;width:min(340px,80%);aspect-ratio:1.586;border-radius:16px;
+  background:linear-gradient(135deg,var(--orange),#F98B4F);
+  transform:rotate(6deg) translate(26px,24px);z-index:1;opacity:.9;
+}
+@keyframes floaty{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(-5deg) translateY(-10px)}}
+.mock-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.mock-country{font-size:9px;font-weight:700;letter-spacing:1.2px;color:var(--blue)}
+.mock-chip{width:34px;height:24px;border-radius:5px;background:linear-gradient(135deg,#F5B301,#F26522)}
+.mock-title{font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(17px,2vw,21px);color:var(--blue);letter-spacing:1px;margin-bottom:14px}
+.mock-row{display:flex;gap:12px;align-items:flex-start}
+.mock-photo{width:56px;height:68px;border-radius:6px;background:linear-gradient(160deg,#D8DEF5,#B9C3EC);flex-shrink:0}
+.mock-lines{flex:1;display:flex;flex-direction:column;gap:8px;padding-top:4px}
+.mock-line{height:8px;border-radius:4px;background:#E7EAF4}
+.mock-line.w60{width:60%}
+.mock-line.w80{width:80%}
+.mock-line.w45{width:45%}
+.hero-badge{
+  position:absolute;background:#fff;color:var(--text);border-radius:999px;
+  padding:9px 16px;font-size:13px;font-weight:700;display:flex;gap:7px;align-items:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.28);z-index:3;white-space:nowrap;
+}
+.hero-badge .ok{color:var(--orange);font-size:15px}
+.badge-1{top:6%;right:4%;animation:floaty2 6s ease-in-out infinite}
+.badge-2{bottom:4%;left:0;animation:floaty2 6s ease-in-out 1.2s infinite}
+@keyframes floaty2{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ---------- Section headings ---------- */
+.sec-title{
+  font-size:clamp(26px,3.4vw,38px);font-weight:800;text-align:center;
+  margin-bottom:14px;color:var(--text);
+}
+.sec-title .script{font-size:1.15em}
+.sec-lead{text-align:center;color:var(--muted);max-width:560px;margin:0 auto 48px;font-size:17px}
+
+/* ---------- Compare ---------- */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.compare-card{border-radius:var(--radius);padding:32px}
+.compare-card h3{font-size:20px;font-weight:800;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.compare-card li{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;font-size:15.5px}
+.compare-card li:last-child{margin-bottom:0}
+.compare-self{background:var(--bg-gray);border:1px solid var(--line);color:var(--muted)}
+.compare-self h3{color:var(--text)}
+.compare-self li::before{content:"—";font-weight:700;color:#A0A6B5;flex-shrink:0}
+.compare-us{
+  background:linear-gradient(160deg,var(--blue),var(--blue-dark));color:#fff;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.compare-us::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:36px solid rgba(255,255,255,.06);bottom:-100px;right:-80px}
+.compare-us li::before{content:"✓";font-weight:900;color:var(--orange);flex-shrink:0}
+.compare-us .compare-cta{margin-top:24px}
+
+/* ---------- Services / pricing ---------- */
+.gray-section{background:var(--bg-gray)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.price-card{
+  background:#fff;border-radius:var(--radius);padding:32px 28px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .2s ease,box-shadow .2s ease;border-top:4px solid var(--blue);
+}
+.price-card:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(20,30,90,.16)}
+.price-card h3{font-size:21px;font-weight:800;color:var(--blue);margin-bottom:14px}
+.price-old{color:#A0A6B5;text-decoration:line-through;font-weight:600;font-size:16px}
+.price-new{font-family:'Montserrat',sans-serif;font-weight:900;font-size:38px;color:var(--orange);line-height:1;margin:4px 0 16px}
+.price-new small{font-size:20px;font-weight:800}
+.price-desc{color:var(--muted);font-size:15px;flex:1;margin-bottom:24px}
+.price-card .btn{width:100%}
+.price-note{text-align:center;color:var(--muted);font-size:13.5px;margin-top:28px}
+
+/* ---------- Steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px;position:relative}
+.step{text-align:center;position:relative;padding:0 8px}
+.step-num{
+  width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;
+  font-family:'Montserrat',sans-serif;font-weight:900;font-size:26px;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 20px;
+  box-shadow:0 10px 24px rgba(30,47,151,.3);position:relative;z-index:1;
+}
+.step:not(:last-child)::after{
+  content:"";position:absolute;top:32px;left:calc(50% + 44px);
+  width:calc(100% - 88px);border-top:3px dashed var(--orange);opacity:.6;
+}
+.step h3{font-size:19px;font-weight:800;margin-bottom:10px}
+.step h3 .script{font-size:1.2em}
+.step p{color:var(--muted);font-size:15px}
+
+/* ---------- Why us ---------- */
+.why{background:linear-gradient(160deg,var(--blue),var(--blue-dark));color:#fff;position:relative;overflow:hidden}
+.why::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:56px solid rgba(255,255,255,.05);top:-160px;left:-140px}
+.why .sec-title{color:#fff;position:relative}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:52px;position:relative}
+.why-item{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--radius);padding:26px 28px;display:flex;gap:18px;align-items:flex-start;
+}
+.why-icon{
+  width:46px;height:46px;border-radius:12px;background:var(--orange);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.why-icon svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.why-item h3{font-size:17.5px;font-weight:800;margin-bottom:6px}
+.why-item p{color:rgba(255,255,255,.75);font-size:14.5px}
+
+/* ---------- Final CTA ---------- */
+.cta-final{text-align:center}
+.cta-final .sec-title{margin-bottom:16px}
+.cta-final p{color:var(--muted);max-width:480px;margin:0 auto 36px;font-size:17px}
+.cta-actions{display:flex;flex-direction:column;align-items:center;gap:20px}
+.cta-secondary{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-lg{padding:19px 52px;font-size:19px}
+
+/* ---------- Footer ---------- */
+.footer{background:var(--navy);color:rgba(255,255,255,.8);padding:56px 0 calc(32px + env(safe-area-inset-bottom))}
+.footer-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap;margin-bottom:40px}
+.footer-col{display:flex;flex-direction:column;gap:10px;font-size:15px}
+.footer-col a:hover{color:var(--orange)}
+.footer-col .strong{color:#fff;font-weight:700;font-size:17px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;text-align:center;font-size:13.5px;color:rgba(255,255,255,.5)}
+
+/* ---------- Плаваюча кнопка дзвінка ---------- */
+.call-float{
+  position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;
+  width:58px;height:58px;border-radius:50%;background:var(--orange);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 28px rgba(242,101,34,.5);
+  transition:transform .15s ease,opacity .2s ease;
+}
+.call-float:hover{transform:scale(1.08)}
+body.hide-float .call-float{opacity:0;pointer-events:none}
+.call-float svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.call-float::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  border:2px solid var(--orange);
+  animation:callpulse 2.2s ease-out infinite;
+}
+@keyframes callpulse{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.65);opacity:0}}
+
+/* ---------- Modal ---------- */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(15,26,82,.6);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity .25s ease;
+}
+@media (max-width:640px){
+  /* На телефоні модалка вгорі екрана — не ховається за клавіатурою iOS */
+  .modal-backdrop{align-items:flex-start;overflow-y:auto;padding:7vh 16px calc(30px + env(safe-area-inset-bottom))}
+}
+.modal-backdrop.open{opacity:1;pointer-events:auto}
+.modal{
+  background:#fff;border-radius:22px;padding:36px 32px;width:100%;max-width:420px;
+  position:relative;transform:translateY(18px);transition:transform .25s ease;
+  box-shadow:0 30px 80px rgba(0,0,0,.3);
+}
+.modal-backdrop.open .modal{transform:translateY(0)}
+.modal-close{
+  position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;
+  border:0;background:var(--bg-gray);color:var(--muted);font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background .15s;
+}
+.modal-close:hover{background:var(--line)}
+.modal h3{font-size:23px;font-weight:800;margin-bottom:8px;color:var(--text)}
+.modal-sub{color:var(--muted);font-size:14.5px;margin-bottom:8px}
+.modal-service{
+  display:none;background:#FDEEE5;color:var(--orange-dark);font-weight:600;font-size:13.5px;
+  border-radius:8px;padding:7px 12px;margin-bottom:6px;
+}
+.modal-service.show{display:inline-block}
+.modal form{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.modal input{
+  font-family:'Inter',sans-serif;font-size:16px;padding:14px 16px;
+  border:1.5px solid var(--line);border-radius:12px;outline:none;transition:border-color .15s;
+  width:100%;
+}
+.modal input:focus{border-color:var(--blue)}
+.modal .btn{width:100%}
+.modal-success{display:none;text-align:center;padding:24px 0 8px}
+.modal-success .ok-circle{
+  width:64px;height:64px;border-radius:50%;background:#E8F8EE;color:#1DAF5C;
+  font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;
+}
+.modal-success h4{font-family:'Montserrat',sans-serif;font-size:20px;margin-bottom:8px}
+.modal-success p{color:var(--muted);font-size:14.5px}
+.modal.sent form,.modal.sent .modal-sub,.modal.sent .modal-service{display:none}
+.modal.sent .modal-success{display:block}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal-d1{transition-delay:.1s}
+.reveal-d2{transition-delay:.2s}
+.reveal-d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .mock-card,.hero-badge{animation:none}
+  .call-float::before{animation:none}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  html{scroll-padding-top:76px}
+  .header-inner{height:64px}
+  .logo-tile{padding:4px 11px;border-radius:10px}
+  .logo-tile img{height:42px}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-visual{min-height:300px}
+  .price-grid{grid-template-columns:1fr;max-width:440px;margin:0 auto}
+  .steps{grid-template-columns:1fr;gap:44px;max-width:440px;margin:56px auto 0}
+  .step:not(:last-child)::after{display:none}
+  .compare-grid{grid-template-columns:1fr}
+  .compare-card{padding:26px 24px}
+  .why-grid{grid-template-columns:1fr}
+  .why-item{padding:22px}
+  .nav,.header-phone,.header-cta{display:none}
+  .burger{display:block}
+
+  /* Повноекранне мобільне меню */
+  .mobile-menu{
+    display:flex;flex-direction:column;
+    position:fixed;top:64px;left:0;right:0;bottom:0;
+    background:linear-gradient(170deg,var(--blue) 0%,var(--blue-dark) 100%);
+    padding:16px 24px calc(48px + env(safe-area-inset-bottom));
+    opacity:0;pointer-events:none;transition:opacity .22s ease;
+    overflow-y:auto;
+  }
+  .header.nav-open .mobile-menu{opacity:1;pointer-events:auto}
+  .menu-links{display:flex;flex-direction:column}
+  .menu-links a{
+    color:#fff;font-weight:700;font-size:22px;padding:18px 2px;
+    border-bottom:1px solid rgba(255,255,255,.14);
+    transform:translateY(10px);opacity:0;transition:.3s ease;
+  }
+  .header.nav-open .menu-links a{transform:none;opacity:1}
+  .header.nav-open .menu-links a:nth-child(1){transition-delay:.05s}
+  .header.nav-open .menu-links a:nth-child(2){transition-delay:.1s}
+  .header.nav-open .menu-links a:nth-child(3){transition-delay:.15s}
+  .header.nav-open .menu-links a:nth-child(4){transition-delay:.2s}
+  .menu-links a:active{color:var(--orange)}
+  /* Кнопки одразу під пунктами меню, а не притиснуті до низу екрана —
+     щоб не потрапляли під нижню панель Safari / Instagram */
+  .menu-bottom{display:flex;flex-direction:column;gap:12px;padding:28px 0 0}
+  .menu-phone{
+    color:#fff;font-weight:700;font-size:18px;text-align:center;
+    padding:14px;border:2px solid rgba(255,255,255,.35);border-radius:999px;
+  }
+  .menu-phone:active{border-color:#fff}
+  .mobile-menu .btn{width:100%;padding:16px 28px;font-size:17px}
+}
+@media (max-width:720px){
+  /* Запас знизу, щоб плаваюча кнопка дзвінка не перекривала копірайт */
+  .footer{padding:48px 0 calc(92px + env(safe-area-inset-bottom))}
+  .footer-grid{flex-direction:column;align-items:center;text-align:center;gap:30px}
+  .footer-col{align-items:center;gap:8px}
+}
+@media (max-width:480px){
+  .hero{padding:52px 0 64px}
+  .hero-actions .btn{width:100%}
+  .hero-bullets{flex-direction:column;gap:10px}
+  .compare-cta .btn{width:100%}
+  .cta-actions .btn-lg{width:100%}
+  .cta-secondary{width:100%;flex-direction:column}
+  .cta-secondary .btn{width:100%}
+  .badge-1{right:-4px}
+  .modal{padding:30px 22px}
+  .call-float{width:54px;height:54px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body id="top">
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#top" class="logo" aria-label="LegalizuYou — на початок">
+      <span class="logo-tile"><img src="logo.png" alt="LegalizuYou"></span>
+    </a>
+    <nav class="nav" aria-label="Основне меню">
+      <a href="#services">Послуги</a>
+      <a href="#how">Як це працює</a>
+      <a href="#services">Ціни</a>
+      <a href="#contact">Контакти</a>
+    </nav>
+    <a href="tel:+48577327470" class="header-phone">+48 577 327 470</a>
+    <button class="btn btn-orange btn-sm header-cta" data-modal-open>Залишити заявку</button>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="mobile-menu" id="mobileMenu">
+      <nav class="menu-links" aria-label="Мобільне меню">
+        <a href="#services">Послуги</a>
+        <a href="#how">Як це працює</a>
+        <a href="#services">Ціни</a>
+        <a href="#contact">Контакти</a>
+      </nav>
+      <div class="menu-bottom">
+        <a href="tel:+48577327470" class="menu-phone">+48 577 327 470</a>
+        <button class="btn btn-orange" data-modal-open>Залишити заявку</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="reveal in">
+      <h1>Твої документи в Польщі — <span class="script">наша робота</span></h1>
+      <p class="hero-sub">Карта побиту, CUKR, карта резидента у Познані. Ти живеш своїм життям — ми ведемо твою справу.</p>
+      <div class="hero-actions">
+        <button class="btn btn-orange" data-modal-open>Безкоштовна консультація →</button>
+        <a href="#services" class="btn btn-ghost-white">Наші послуги</a>
+      </div>
+      <ul class="hero-bullets">
+        <li>Ведемо справу від А до Я</li>
+        <li>Безкоштовна перша консультація</li>
+      </ul>
+    </div>
+    <div class="hero-visual reveal in reveal-d2" aria-hidden="true">
+      <div class="mock-card-back"></div>
+      <div class="mock-card">
+        <div class="mock-top">
+          <span class="mock-country">RZECZPOSPOLITA POLSKA</span>
+          <span class="mock-chip"></span>
+        </div>
+        <div class="mock-title">KARTA POBYTU</div>
+        <div class="mock-row">
+          <div class="mock-photo"></div>
+          <div class="mock-lines">
+            <div class="mock-line w80"></div>
+            <div class="mock-line w60"></div>
+            <div class="mock-line w45"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-badge badge-1"><span class="ok">✓</span> Справу подано</div>
+      <div class="hero-badge badge-2"><span class="ok">✓</span> Децизія позитивна</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section id="compare">
+  <div class="container">
+    <h2 class="sec-title reveal">Можна самому. А можна — <span class="script">нормально.</span></h2>
+    <div class="compare-grid">
+      <div class="compare-card compare-self reveal">
+        <h3>Самостійно</h3>
+        <ul>
+          <li>Розбиратися у вимогах ужонду і сподіватися, що нічого не змінилось</li>
+          <li>Перекладати кожен лист і вгадувати, що від тебе хочуть</li>
+          <li>Тримати всі дедлайни в голові</li>
+          <li>Переробляти документи після помилок — і чекати заново</li>
+        </ul>
+      </div>
+      <div class="compare-card compare-us reveal reveal-d1">
+        <h3>З LegalizuYou</h3>
+        <ul>
+          <li>Одна консультація — і далі все робимо ми</li>
+          <li>Документи зібрані, перевірені й подані правильно з першого разу</li>
+          <li>Про кожен рух справи дізнаєшся від нас, а не з листів</li>
+          <li>Ти просто отримуєш карту</li>
+        </ul>
+        <div class="compare-cta">
+          <button class="btn btn-orange" data-modal-open>Хочу так →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES / PRICES ================= -->
+<section id="services" class="gray-section">
+  <div class="container">
+    <h2 class="sec-title reveal">Послуги та ціни</h2>
+    <p class="sec-lead reveal">Обери свою карту — все інше беремо на себе.</p>
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <h3>Карта побиту</h3>
+        <div><span class="price-old">1500 зл</span></div>
+        <div class="price-new">1000 <small>зл</small></div>
+        <p class="price-desc">Тимчасовий побит під ключ: документи, внесек, супровід до децизії.</p>
+        <button class="btn btn-orange" data-modal-open data-service="Карта побиту">Замовити</button>
+      </div>
+      <div class="price-card reveal reveal-d1">
+        <h3>Карта CUKR</h3>
+        <div><span class="price-old">500 зл</span></div>
+        <div class="price-new">350 <small>зл</small></div>
+        <p class="price-desc">Для громадян України: швидке оформлення від заяви до карти.</p>
+        <button class="btn btn-orange" data-modal-open data-service="Карта CUKR">Замовити</button>
+      </div>
+      <div class="price-card reveal reveal-d2">
+        <h3>Карта резидента</h3>
+        <div><span class="price-old">2300 зл</span></div>
+        <div class="price-new">1700 <small>зл</small></div>
+        <p class="price-desc">Довгостроковий резидент ЄС: максимальна стабільність у Польщі.</p>
+        <button class="btn btn-orange" data-modal-open data-service="Карта резидента">Замовити</button>
+      </div>
+    </div>
+    <p class="price-note reveal">Точна вартість залежить від вашої ситуації — уточнимо на безкоштовній консультації.</p>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how">
+  <div class="container">
+    <h2 class="sec-title reveal">Наш підхід: від А до Я</h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h3>Знайомимось</h3>
+        <p>Безкоштовна консультація: розбираємо твою ситуацію і кажемо чесно, який варіант підходить.</p>
+      </div>
+      <div class="step reveal reveal-d1">
+        <div class="step-num">2</div>
+        <h3>Працюємо</h3>
+        <p>Готуємо повний пакет документів і подаємо справу. Від тебе — мінімум участі.</p>
+      </div>
+      <div class="step reveal reveal-d2">
+        <div class="step-num">3</div>
+        <h3>Ти <span class="script">з картою</span></h3>
+        <p>Тримаємо руку на пульсі справи до самого рішення і повідомляємо про кожен рух.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY US ================= -->
+<section class="why">
+  <div class="container">
+    <h2 class="sec-title reveal">Чому LegalizuYou</h2>
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <div>
+          <h3>Ведемо від А до Я</h3>
+          <p>Жодних «розберіться самі».</p>
+        </div>
+      </div>
+      <div class="why-item reveal reveal-d1">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M8 10h8M8 14h5M21 12a9 9 0 1 1-4-7.5L21 4l-1 3.5A8.96 8.96 0 0 1 21 12z"/></svg>
+        </div>
+        <div>
+          <h3>Безкоштовна консультація</h3>
+          <p>Аналіз ситуації без оплати.</p>
+        </div>
+      </div>
+      <div class="why-item reveal reveal-d2">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div>
+          <h3>Контроль справи</h3>
+          <p>Знаєте статус на кожному етапі.</p>
+        </div>
+      </div>
+      <div class="why-item reveal reveal-d3">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5L12 3z"/></svg>
+        </div>
+        <div>
+          <h3>Українською</h3>
+          <p>Пояснюємо все просто, без бюрократичної мови.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section id="contact" class="cta-final">
+  <div class="container">
+    <h2 class="sec-title reveal">Почнемо з <span class="script">безкоштовної</span> консультації?</h2>
+    <p class="reveal">15 хвилин розмови — і ти знаєш точний план дій по своїх документах. Без зобов'язань.</p>
+    <div class="cta-actions reveal reveal-d1">
+      <button class="btn btn-orange btn-lg" data-modal-open>Залишити заявку →</button>
+      <div class="cta-secondary">
+        <a href="tel:+48577327470" class="btn btn-ghost-blue btn-sm">Подзвонити</a>
+        <a href="https://wa.me/48577327470" target="_blank" rel="noopener" class="btn btn-ghost-blue btn-sm">Написати в WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <a href="#top" class="logo logo-big" aria-label="LegalizuYou">
+        <img src="logo.png" alt="LegalizuYou">
+      </a>
+      <div class="footer-col">
+        <span class="strong">Контакти</span>
+        <a href="tel:+48577327470">+48 577 327 470</a>
+        <span>Познань, Польща</span>
+      </div>
+      <div class="footer-col">
+        <span class="strong">Ми в соцмережах</span>
+        <a href="https://www.instagram.com/legalizuyou" target="_blank" rel="noopener">Instagram — @legalizuyou</a>
+        <a href="https://wa.me/48577327470" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 LegalizuYou. Всі права захищені.</div>
+  </div>
+</footer>
+
+<!-- ================= КНОПКА ДЗВІНКА ================= -->
+<a href="tel:+48577327470" class="call-float" aria-label="Подзвонити: +48 577 327 470">
+  <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+</a>
+
+<!-- ================= MODAL ================= -->
+<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" data-modal-close aria-label="Закрити">✕</button>
+    <h3 id="modalTitle">Залишити заявку</h3>
+    <span class="modal-service" id="modalService"></span>
+    <p class="modal-sub">Заповни форму — передзвонимо і безкоштовно розберемо твою ситуацію.</p>
+    <form id="leadForm" novalidate>
+      <input type="text" name="name" id="leadName" placeholder="Ім'я" autocomplete="name" required>
+      <input type="tel" name="phone" id="leadPhone" placeholder="Телефон" autocomplete="tel" required>
+      <button type="submit" class="btn btn-orange">Надіслати</button>
+    </form>
+    <div class="modal-success">
+      <div class="ok-circle">✓</div>
+      <h4>Заявку отримали!</h4>
+      <p>Зателефонуємо найближчим часом. Якщо швидше — пиши нам у <a href="https://wa.me/48577327470" target="_blank" rel="noopener" style="color:var(--orange);font-weight:700">WhatsApp</a>.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ---------- Header shadow on scroll ---------- */
+  var header = document.getElementById('header');
+  window.addEventListener('scroll', function(){
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  }, {passive:true});
+
+  /* ---------- Mobile menu ---------- */
+  var burger = document.getElementById('burger');
+  function setMenu(open){
+    header.classList.toggle('nav-open', open);
+    burger.setAttribute('aria-expanded', open);
+    document.documentElement.classList.toggle('scroll-lock', open);
+    document.body.classList.toggle('hide-float', open);
+  }
+  burger.addEventListener('click', function(){
+    setMenu(!header.classList.contains('nav-open'));
+  });
+  document.querySelectorAll('.mobile-menu a').forEach(function(a){
+    a.addEventListener('click', function(){ setMenu(false); });
+  });
+
+  /* ---------- Modal ---------- */
+  var backdrop = document.getElementById('modalBackdrop');
+  var modal = backdrop.querySelector('.modal');
+  var serviceTag = document.getElementById('modalService');
+  var form = document.getElementById('leadForm');
+  var currentService = '';
+
+  function openModal(service){
+    currentService = service || '';
+    if (currentService) {
+      serviceTag.textContent = 'Послуга: ' + currentService;
+      serviceTag.classList.add('show');
+    } else {
+      serviceTag.classList.remove('show');
+    }
+    setMenu(false);
+    modal.classList.remove('sent');
+    form.reset();
+    backdrop.classList.add('open');
+    backdrop.setAttribute('aria-hidden','false');
+    document.documentElement.classList.add('scroll-lock');
+    document.body.classList.add('hide-float');
+    setTimeout(function(){ document.getElementById('leadName').focus(); }, 250);
+  }
+  function closeModal(){
+    backdrop.classList.remove('open');
+    backdrop.setAttribute('aria-hidden','true');
+    document.documentElement.classList.remove('scroll-lock');
+    document.body.classList.remove('hide-float');
+  }
+
+  document.querySelectorAll('[data-modal-open]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openModal(btn.getAttribute('data-service')); });
+  });
+  document.querySelectorAll('[data-modal-close]').forEach(function(btn){
+    btn.addEventListener('click', closeModal);
+  });
+  backdrop.addEventListener('click', function(e){ if (e.target === backdrop) closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      if (backdrop.classList.contains('open')) closeModal();
+      else if (header.classList.contains('nav-open')) setMenu(false);
+    }
+  });
+
+  /* ---------- Lead form ---------- */
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('leadName').value.trim();
+    var phone = document.getElementById('leadPhone').value.trim();
+    if (!name) { document.getElementById('leadName').focus(); return; }
+    if (phone.replace(/\D/g,'').length < 9) { document.getElementById('leadPhone').focus(); return; }
+
+    /*
+      ЗАЯВКИ: зараз форма лише показує підтвердження.
+      Щоб отримувати заявки, підключіть один із варіантів:
+      1) Formspree: form action="https://formspree.io/f/XXXX" method="POST" + fetch
+      2) Telegram-бот: fetch('https://api.telegram.org/bot<TOKEN>/sendMessage', ...)
+      3) Google Forms / власний бекенд
+      Дані: name, phone, currentService
+    */
+
+    modal.classList.add('sent');
+  });
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
